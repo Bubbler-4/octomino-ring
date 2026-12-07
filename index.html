@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131e2b">
+  <meta name="description" content="Fit 20 octominoes around a central cutout. A touch-friendly version of the Puzzling Stack Exchange challenge.">
+  <title>Octomino Ring</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.mjs"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <h1>Octomino <em>Ring</em></h1>
+        <p>Fit all 20 pieces around the cutout.</p>
+      </div>
+      <div class="modes" role="group" aria-label="Choose a puzzle board">
+        <button type="button" data-mode="challenge" aria-pressed="true">Challenge <span>15×13</span></button>
+        <button type="button" data-mode="warmup" aria-pressed="false">Warm-up <span>13×13</span></button>
+      </div>
+    </header>
+
+    <section class="workbench" aria-label="Puzzle">
+      <div class="board-heading">
+        <div class="board-label">
+          <h2>Board</h2>
+          <span id="dimensions">15 × 13</span>
+        </div>
+        <div class="progress">
+          <span id="progress-text"><strong>0 / 20</strong> placed</span>
+          <div id="progress-bar" class="progress-bar" role="progressbar" aria-label="Pieces placed" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><span></span></div>
+        </div>
+      </div>
+
+      <div class="board-area">
+        <canvas id="board" tabindex="0" role="application" aria-label="Octomino board" aria-describedby="board-help"></canvas>
+        <span id="board-help" class="sr-only">Select a piece from the tray. Use the arrow keys to move the placement marker and Enter to place or select a tile. Press R to rotate, F to flip, Delete to return a selected tile, or Escape to clear the selection.</span>
+      </div>
+
+      <div class="controls">
+        <div class="action-row">
+          <div id="selection" class="selection" aria-hidden="true"></div>
+          <button type="button" id="rotate" title="Rotate clockwise (R)" disabled><span aria-hidden="true">⟳</span> Rotate</button>
+          <button type="button" id="flip" title="Flip left to right (F)" disabled><span class="flip-icon" aria-hidden="true"></span> Flip</button>
+          <button type="button" id="return" title="Return piece to tray (Delete)" disabled><span class="tray-icon" aria-hidden="true"></span> Return</button>
+        </div>
+        <p id="message" class="message" role="status" aria-live="polite">Tap a piece, then tap the board to place it.</p>
+      </div>
+
+      <section class="rack" aria-labelledby="tray-title">
+        <div class="rack-heading">
+          <h2 id="tray-title">Piece tray</h2>
+          <span id="tray-count">20 available</span>
+        </div>
+        <div id="pieces" class="pieces"></div>
+        <div class="history">
+          <button type="button" id="undo" title="Undo (Ctrl or Cmd + Z)" disabled>Undo</button>
+          <button type="button" id="redo" title="Redo (Ctrl or Cmd + Shift + Z)" disabled>Redo</button>
+          <button type="button" id="reset" class="reset">Reset board</button>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <details>
+        <summary>How to play</summary>
+        <p>Tap a tray piece to select it. Its marked cell lands where you tap on the board. You can also drag pieces onto the board. Tap a placed piece to move it, rotate it, flip it, or return it to the tray.</p>
+        <p>Fill every square around the cutout, with no overlaps. Both boards use the same 20 pieces. Your progress on each board is saved in this browser.</p>
+        <p>Piece set and square warm-up by John Greening. Rectangular challenge by theonetruepath.</p>
+      </details>
+      <a href="https://puzzling.stackexchange.com/questions/142624/manual-tiling-problem-with-20-octominos" target="_blank" rel="noopener noreferrer">Original puzzle</a>
+    </footer>
+  </main>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog">
+      <h2 id="reset-title">Reset this board?</h2>
+      <p>All pieces on this board will go back to the tray.</p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" autofocus>Keep playing</button>
+        <button type="submit" value="reset" class="confirm">Reset board</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
